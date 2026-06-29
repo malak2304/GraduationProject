@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=IBM+Plex+Sans+Arabic:wght@100..700&display=swap');
+
+/* Default font */
+body {
+  font-family: 'Inter Variable', 'Inter', sans-serif;
+}
+
+/* Arabic font utility */
+.font-arabic {
+  font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  /* `clip` hides the horizontal overflow without turning html/body into scroll
+     containers. Using `hidden` here forced overflow-y to `auto` on BOTH elements,
+     which produced two vertical scrollbars. */
+  overflow-x: clip;
+  background-color: black;
+}
+
+/* Navbar-reactive content: shifts right when navbar expands on hover */
+.nav-reactive {
+  margin-left: 132px;
+  transition: margin-left 300ms ease;
+}
+aside:hover ~ * .nav-reactive {
+  margin-left: 280px;
+}
+
+/* Right-side variant: when the navbar sits on the right edge */
+.nav-reactive-right {
+  margin-right: 132px;
+  transition: margin-right 300ms ease;
+}
+aside:hover ~ * .nav-reactive-right {
+  margin-right: 280px;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar,
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Thin thumb-only scrollbar */
+.scrollbar-thumb-only {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.25) transparent;
+}
+.scrollbar-thumb-only::-webkit-scrollbar {
+  width: 4px;
+}
+.scrollbar-thumb-only::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thumb-only::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.25);
+  border-radius: 99px;
+}
+.scrollbar-thumb-only::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+

@@ -1,0 +1,380 @@
+{
+  "app": {
+    "name": "SAWAH"
+  },
+  "nav": {
+    "home": "Home",
+    "map": "Map",
+    "chatbot": "Chatbot",
+    "favourite": "Favourite",
+    "profile": "Profile",
+    "notifications": "Notifications"
+  },
+  "notifications": {
+    "fallbackTitle": "New notification"
+  },
+  "notification": {
+    "tour_completion": {
+      "title": "Tour Completion Request",
+      "body": "%s marked your %s tour as completed. Please confirm."
+    },
+    "booking_accepted": {
+      "title": "Booking Accepted",
+      "body": "%s accepted your %s booking."
+    },
+    "booking_rejected": {
+      "title": "Booking Rejected",
+      "body": "%s rejected your %s booking."
+    },
+    "new_booking": {
+      "title": "New Booking Request",
+      "body": "%s requested a %s booking."
+    },
+    "booking": {
+      "accepted": {
+        "title": "Booking Accepted",
+        "body": "%s accepted your booking."
+      },
+      "rejected": {
+        "title": "Booking Rejected",
+        "body": "%s rejected your booking."
+      },
+      "new": {
+        "title": "New Booking Request",
+        "body": "%s requested a new booking."
+      },
+      "cancelled": {
+        "title": "Booking Cancelled",
+        "body": "%s cancelled their booking."
+      }
+    }
+  },
+  "login": {
+    "title": "Explore Egypt Like Never Before With Sawah",
+    "subtitle": "A masterpiece of ancient Egyptian architecture.",
+    "welcomeText": "Welcome To Egypt",
+    "logIn": "Log In",
+    "loggingIn": "Logging in...",
+    "emailPlaceholder": "Email",
+    "passwordPlaceholder": "Password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot your password?",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign Up",
+    "socialLogin": "Login with Social media",
+    "emailRequired": "Email is required",
+    "invalidEmail": "Invalid email address",
+    "passwordRequired": "Password is required",
+    "loginError": "An error occurred during login. Please try again."
+  },
+  "signupRole": {
+    "welcome": "Welcome To Egypt",
+    "asProvider": "Continue as a Service Provider",
+    "asTourist": "Continue as a Tourist"
+  },
+  "signup": {
+    "welcomeText": "Welcome To Egypt",
+    "title": "Sign Up",
+    "providerTitle": "Provider Sign Up",
+    "firstNamePlaceholder": "First Name",
+    "lastNamePlaceholder": "Last Name",
+    "emailPlaceholder": "Email",
+    "passwordPlaceholder": "Password",
+    "confirmPasswordPlaceholder": "Confirm Password",
+    "rememberMe": "Remember me",
+    "signUp": "Sign up",
+    "processing": "Processing...",
+    "haveAccount": "Already have an account?",
+    "logIn": "Log In",
+    "firstNameRequired": "First name is required",
+    "lastNameRequired": "Last name is required",
+    "emailRequired": "Email is required",
+    "invalidEmail": "Invalid email address",
+    "passwordMin": "Password must be at least 6 characters",
+    "passwordRequired": "Password is required",
+    "confirmRequired": "Confirm password is required",
+    "passwordsMatch": "Passwords must match",
+    "signupError": "An error occurred during signup. Please try again."
+  },
+  "providerNav": {
+    "home": "Home",
+    "requests": "Requests",
+    "earnings": "Earnings",
+    "profile": "Profile"
+  },
+  "providerHome": {
+    "greeting": "Hi, {{name}}",
+    "tourGuide": "Tour Guide",
+    "driver": "Driver",
+    "online": "Online",
+    "offline": "Offline",
+    "overview": "Overview",
+    "rating": "Rating",
+    "review": "Review",
+    "booking": "Booking",
+    "available": "Available",
+    "toggleAvailable": "Toggle your availability",
+    "newRequest": "New Request",
+    "upcoming": "Upcoming",
+    "noNewRequests": "No new requests.",
+    "noUpcoming": "No upcoming tours.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "complete": "Complete Tour",
+    "requestDetails": "Request Details",
+    "waitingConfirmation": "Waiting for customer confirmation",
+    "hours": "hours"
+  },
+  "providerEarnings": {
+    "title": "Earnings",
+    "totalEarnings": "Total Earnings",
+    "thisWeek": "This Week",
+    "thisMonth": "This Month",
+    "completedTour": "Completed Tour",
+    "cancelledTour": "Cancelled Tour",
+    "history": "History",
+    "noHistory": "No earnings yet."
+  },
+  "providerRequest": {
+    "title": "Request Details",
+    "tourist": "Tourist",
+    "date": "Date",
+    "time": "Time",
+    "numberOfPeople": "Number of People",
+    "duration": "Duration (hour)",
+    "additionalNotes": "Additional Notes",
+    "addMessage": "Add a message (optional)",
+    "writePlaceholder": "Write...",
+    "accept": "Accept",
+    "reject": "Reject",
+    "hours": "Hours"
+  },
+  "providerProfile": {
+    "reviews": "Reviews",
+    "perHour": "Per Hour",
+    "perDay": "Per Day",
+    "experience": "Experience",
+    "yearsExperience": "{{count}} Years of Experience",
+    "languages": "Languages",
+    "aboutMe": "About Me",
+    "logout": "Logout",
+    "minsAgo": "{{count}} mins ago",
+    "completeTourTitle": "Complete this tour?",
+    "completeTourMessage": "After confirming, a request will be sent to the traveler for verification.",
+    "sendRequest": "Send Request",
+    "cancel": "Cancel"
+  },
+  "providerEditProfile": {
+    "title": "Edit Profile",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "phoneNumber": "Phone Number",
+    "email": "Email",
+    "country": "Country",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "bio": "Bio",
+    "languagesTranslate": "Languages You Can Translate",
+    "selectLanguages": "Select Languages",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "fluent": "Fluent",
+    "experienceYear": "Experience (Year)",
+    "ratePerHour": "Rate Per Hour (EGP)",
+    "ratePerDay": "Rate Per Day (EGP)",
+    "vehicleType": "Vehicle Type",
+    "vehicleModel": "Vehicle Model",
+    "sedan": "Sedan (4 passengers)",
+    "suv": "SUV (6 passengers)",
+    "van": "Van (8 passengers)",
+    "microbus": "Microbus (12 passengers)",
+    "saveChanges": "Save changes",
+    "changePhoto": "Change Your Photo",
+    "uploadPhoto": "Upload Photo",
+    "deletePhoto": "Delete Photo",
+    "cancel": "Cancel"
+  },
+  "profile": {
+    "editProfile": "Edit Profile",
+    "tourPreferences": "Tour Preferences",
+    "history": "Visited Places",
+    "requests": "My Trip",
+    "issues": "Issues",
+    "appLanguage": "App Language",
+    "accountSecurity": "Account & Security",
+    "helpSupport": "Help & Support",
+    "logout": "Logout",
+    "guestUser": "Guest User"
+  },
+  "accSecurity": {
+    "title": "Account & Security",
+    "changePassword": "Change Password",
+    "deviceManagement": "Device Management",
+    "deleteAccount": "Delete Account"
+  },
+  "changePassword": {
+    "title": "Change Password",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmNewPassword": "Confirm New Password",
+    "saveChanges": "Save Changes",
+    "currentPasswordRequired": "Current Password is required",
+    "newPasswordRequired": "New Password is required",
+    "passwordMinLength": "Password must be at least 8 characters",
+    "passwordsMustMatch": "Passwords must match",
+    "confirmPasswordRequired": "Confirm New Password is required",
+    "successMessage": "Password changed successfully!",
+    "errorMessage": "Failed to change password. Please check your current password."
+  },
+  "chatbot": {
+    "title": "Chat With Chatbot",
+    "askAnything": "Ask Me Anything........",
+    "typePlaceholder": "Type a message",
+    "noMessages": "No messages yet.",
+    "startConversation": "Start a new conversation!",
+    "chatMenu": "Chat Menu",
+    "newChat": "New Chat",
+    "historyTitle": "History",
+    "noRecentChats": "No recent chats",
+    "newConversation": "New Conversation"
+  },
+  "settings": {
+    "appLanguage": "App Language",
+    "englishUS": "English(US)",
+    "englishUK": "English(UK)",
+    "arabic": "Arabic"
+  },
+  "modals": {
+    "logoutTitle": "Logout",
+    "logoutMessage": "Are you sure you want to logout?",
+    "deleteTitle": "Delete Account",
+    "deleteMessage": "Are you sure you want to delete your account? This action cannot be undone.",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "editProfile": {
+    "title": "Edit Profile",
+    "name": "Name",
+    "fullNamePlaceholder": "Full Name",
+    "email": "Email",
+    "emailPlaceholder": "Email address",
+    "country": "Country",
+    "countryPlaceholder": "Location",
+    "phoneNumber": "Phone Number",
+    "gender": "Gender",
+    "selectGender": "Select Gender",
+    "male": "Male",
+    "female": "Female",
+    "saveChanges": "Save changes",
+    "nameRequired": "Name is required",
+    "emailRequired": "Email is required",
+    "invalidEmail": "Invalid email",
+    "noChanges": "No changes were made.",
+    "updateSuccess": "Your profile information has been updated successfully!",
+    "updateFailed": "Failed to update profile."
+  },
+  "footer": {
+    "aboutTitle": "About Sawah",
+    "aboutText": "Sawah is your smart travel companion designed to help you explore Egypt with confidence and ease. From iconic landmarks to hidden gems, Sawah brings everything you need into one seamless experience",
+    "explore": "Explore",
+    "home": "Home",
+    "scan": "Scan",
+    "discoverPlaces": "Discover Places",
+    "nearbyLocations": "Nearby Locations",
+    "favouritePlaces": "Favourite Places",
+    "support": "Support",
+    "contactUs": "Contact Us",
+    "privacyPolicy": "Privacy Policy",
+    "termsCondition": "Term & Condition",
+    "faq": "FAQ's",
+    "community": "Community",
+    "reviews": "Reviews",
+    "favourite": "Favourite",
+    "copyright": "© 2026 Sawah. All rights reserved. Made For Exploring Egypt."
+  },
+  "completeProfile": {
+    "title": "Complete Your Profile",
+    "welcome": "Welcome To Egypt",
+    "phoneNumber": "Phone Number",
+    "country": "Country",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "preferLanguages": "Prefer languages",
+    "arabic": "Arabic",
+    "english": "English",
+    "saveContinue": "Save & Continue",
+    "bio": "Bio",
+    "phoneRequired": "Phone number is required",
+    "countryRequired": "Country is required",
+    "genderRequired": "Gender is required",
+    "langRequired": "Preferred language is required",
+    "bioRequired": "Bio is required",
+    "bioMin": "Bio must be at least 20 characters",
+    "bioMax": "Bio must be at most 500 characters"
+  },
+  "helpSupport": {
+    "title": "Help & Support",
+    "terms": "Term and Condition",
+    "privacy": "Privacy policy",
+    "about": "About Us",
+    "lastUpdated": "Last Updated: December 30, 2025",
+    "termsContent": {
+      "title": "Term and Condition",
+      "h1": "1. Acceptance of Terms",
+      "p1": "By using Sawah, you agree to these Terms of Service. If you do not agree, please do not use our platform.",
+      "h2": "2. User Conduct",
+      "p2": "You Agree Not to:",
+      "li1": "Violate any laws or regulations.",
+      "li2": "Use our platform for any unlawful or unauthorized purpose.",
+      "li3": "Transmit any viruses, malware, or harmful code.",
+      "li4": "Attempt to gain unauthorized access to our systems.",
+      "h3": "3. Privacy",
+      "p3": "Our Privacy Policy explains how we collect, use, and protect your information. By using Tripmate, you consent to the practices outlined in our Privacy Policy.",
+      "h4": "4. Termination",
+      "p4": "We reserve the right to terminate or suspend your account for any reason without notice."
+    },
+    "privacyContent": {
+      "title": "Privacy Policy",
+      "h1": "1. Information We Collect",
+      "p1": "Sawah collects the following types of information:",
+      "li1": "Personal Information: When you register or use our services, we may collect personal information such as your name, email address, and other details you provide.",
+      "li2": "Usage Data: We collect data about your interactions with our platform, including your browsing history, search queries, and usage patterns.",
+      "h2": "2. Information Sharing",
+      "p2": "We do not share your personal information with third parties except as described in our Privacy Policy.",
+      "h3": "3. Data Security",
+      "p3": "We employ industry-standard security measures to protect your data. However, please be aware that no method of data transmission over the internet is entirely secure.",
+      "h4": "4. Your Choices",
+      "p4": "You can control your information through your account settings, including opting out of promotional emails."
+    },
+    "aboutContent": {
+      "title": "About Us",
+      "h1": "1. Information We Collect",
+      "p1": "Sawah collects the following types of information:",
+      "li1": "Personal Information: When you register or use our services, we may collect personal information such as your name, email address, and other details you provide.",
+      "li2": "Usage Data: We collect data about your interactions with our platform, including your browsing history, search queries, and usage patterns."
+    }
+  },
+  "home": {
+    "title": "READY FOR EGYPT? SAWAH IS YOUR GUIDE.",
+    "searchPlaceholder": "Search",
+    "clearAll": "Clear All data",
+    "recentlySearched": "Recently Searched",
+    "categories": "Categories",
+    "mostPopular": "Most Popular",
+    "nearby": "Nearby by Location",
+    "seeAll": "See All",
+    "noRecentSearches": "No recent searches found",
+    "scanningText": "Opening camera scan...",
+    "historical": "Historical & Archaeological",
+    "religious": "Religious",
+    "entertainment": "Entertainment",
+    "nature": "Nature"
+  },
+  "categoryPage": {
+    "back": "Back"
+  }
+}

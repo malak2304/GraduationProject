@@ -35,6 +35,10 @@
         "title": "تم قبول الحجز",
         "body": "قام %s بقبول حجزك."
       },
+      "completed": {
+        "title": "اكتمل الحجز",
+        "body": "قام %s بتأكيد إتمام الحجز الخاص بك."
+      },
       "rejected": {
         "title": "تم رفض الحجز",
         "body": "قام %s برفض حجزك."
@@ -142,6 +146,7 @@
     "time": "الوقت",
     "numberOfPeople": "عدد الأشخاص",
     "duration": "المدة (ساعة)",
+    "phoneNumber": "رقم الهاتف",
     "additionalNotes": "ملاحظات إضافية",
     "addMessage": "أضف رسالة (اختياري)",
     "writePlaceholder": "اكتب...",

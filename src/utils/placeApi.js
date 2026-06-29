@@ -129,8 +129,8 @@ export const haversineKm = (from, to) => {
   const a =
     Math.sin(dLat / 2) ** 2 +
     Math.cos((from[0] * Math.PI) / 180) *
-      Math.cos((to[0] * Math.PI) / 180) *
-      Math.sin(dLng / 2) ** 2;
+    Math.cos((to[0] * Math.PI) / 180) *
+    Math.sin(dLng / 2) ** 2;
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 };
 
@@ -142,6 +142,15 @@ export const mapPlaceDetails = (item, isRTL = false) => {
   if (!image || isBadImageUrl(rawImage)) {
     image = DEFAULT_PLACE_IMAGE;
   }
+
+  const normalizeCoord = (value) => {
+    const num = Number(value);
+    if (!Number.isFinite(num) || num === 0) return undefined;
+    return num;
+  };
+
+  const latitude = normalizeCoord(item.latitude ?? item.lat ?? null);
+  const longitude = normalizeCoord(item.longitude ?? item.lng ?? null);
 
   return {
     id: item.id,
@@ -160,8 +169,8 @@ export const mapPlaceDetails = (item, isRTL = false) => {
     photos: photos.map((p) => buildImageUrl(p.url)).filter(Boolean),
     openTime: item.openTime,
     closeTime: item.closeTime,
-    latitude: item.latitude,
-    longitude: item.longitude,
+    latitude,
+    longitude,
     bookingUrl: item.bookingUrl,
   };
 };

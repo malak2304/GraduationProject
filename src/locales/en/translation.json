@@ -35,6 +35,10 @@
         "title": "Booking Accepted",
         "body": "%s accepted your booking."
       },
+      "completed": {
+        "title": "Booking Completed",
+        "body": "%s marked your booking as completed."
+      },
       "rejected": {
         "title": "Booking Rejected",
         "body": "%s rejected your booking."
@@ -142,6 +146,7 @@
     "time": "Time",
     "numberOfPeople": "Number of People",
     "duration": "Duration (hour)",
+    "phoneNumber": "Phone Number",
     "additionalNotes": "Additional Notes",
     "addMessage": "Add a message (optional)",
     "writePlaceholder": "Write...",

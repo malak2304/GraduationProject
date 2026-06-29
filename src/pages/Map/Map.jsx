@@ -94,6 +94,8 @@ export default function Map() {
 
   const [searchParams] = useSearchParams();
   const initialPlaceId = searchParams.get('place');
+  const initialPlaceLat = Number(searchParams.get('lat'));
+  const initialPlaceLng = Number(searchParams.get('lng'));
 
   const mapRef = useRef(null);
   const boundsTimer = useRef(null);
@@ -132,7 +134,7 @@ export default function Map() {
           mapRef.current?.flyTo(loc, DEFAULT_ZOOM);
         }
       },
-      () => {},
+      () => { },
       { enableHighAccuracy: true, timeout: 8000 }
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -222,8 +224,8 @@ export default function Map() {
       const place = mapPlaceDetails(raw, isRTL);
       place.prices = raw.prices || null;
       setSelected(place);
-      const lat = place.latitude ?? coords?.[0];
-      const lng = place.longitude ?? coords?.[1];
+      const lat = Number(place.latitude ?? coords?.[0]);
+      const lng = Number(place.longitude ?? coords?.[1]);
       if (Number.isFinite(lat) && Number.isFinite(lng)) {
         mapRef.current?.flyTo([lat, lng], 12, { duration: 0.8 });
         buildRoute(lat, lng);
@@ -234,13 +236,41 @@ export default function Map() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isRTL, currentLang, buildRoute]);
 
+  useEffect(() => {
+    if (!userLocation || !selected || !route?.coordinates?.length) return;
+    const originIsDefault =
+      route.coordinates[0]?.[0] === DEFAULT_CENTER[0] &&
+      route.coordinates[0]?.[1] === DEFAULT_CENTER[1];
+    const destLat = Number(selected.latitude);
+    const destLng = Number(selected.longitude);
+    if (originIsDefault && Number.isFinite(destLat) && Number.isFinite(destLng)) {
+      buildRoute(destLat, destLng);
+    }
+  }, [userLocation, selected, route, buildRoute]);
+
+  const routeRebuiltWithLocation = useRef(false);
+
+  useEffect(() => {
+    if (!selected || !userLocation) return;
+    if (routeRebuiltWithLocation.current) return;
+    const destLat = Number(selected.latitude);
+    const destLng = Number(selected.longitude);
+    if (!Number.isFinite(destLat) || !Number.isFinite(destLng)) return;
+    routeRebuiltWithLocation.current = true;
+    buildRoute(destLat, destLng);
+  }, [selected, userLocation, buildRoute]);
+
   /* ── Auto-open a place passed via ?place=<id> (e.g. from Place Details) ── */
   useEffect(() => {
     if (mapReady && initialPlaceId && !openedInitial.current) {
       openedInitial.current = true;
-      selectPlace(initialPlaceId);
+      routeRebuiltWithLocation.current = false;
+      const coords = Number.isFinite(initialPlaceLat) && Number.isFinite(initialPlaceLng)
+        ? [initialPlaceLat, initialPlaceLng]
+        : undefined;
+      selectPlace(initialPlaceId, coords);
     }
-  }, [mapReady, initialPlaceId, selectPlace]);
+  }, [mapReady, initialPlaceId, initialPlaceLat, initialPlaceLng, selectPlace]);
 
   /* ── Typeahead search ── */
   const runTypeahead = useCallback(async (q) => {
@@ -269,7 +299,7 @@ export default function Map() {
   const handlePickSuggestion = (item) => {
     // Record the search (fire-and-forget) then focus the place on the map.
     if (token() && item.id) {
-      axios.post(`${API_BASE_URL}/api/v1/users/recent-searches/${item.id}`, null, { headers: headers() }).catch(() => {});
+      axios.post(`${API_BASE_URL}/api/v1/users/recent-searches/${item.id}`, null, { headers: headers() }).catch(() => { });
     }
     setQuery(isRTL ? (item.nameAr || item.nameEn) : (item.nameEn || item.name) || '');
     setShowSuggest(false);
@@ -301,7 +331,7 @@ export default function Map() {
     applyLocal(next);
     try {
       if (next) await axios.post(`${API_BASE_URL}/api/v1/users/favorite-places/${id}`, null, { headers: headers() });
-      else      await axios.delete(`${API_BASE_URL}/api/v1/users/favorite-places/${id}`, { headers: headers() });
+      else await axios.delete(`${API_BASE_URL}/api/v1/users/favorite-places/${id}`, { headers: headers() });
     } catch {
       applyLocal(currentlyFav);
     }

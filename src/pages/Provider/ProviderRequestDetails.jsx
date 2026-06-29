@@ -112,10 +112,13 @@ export default function ProviderRequestDetails() {
               <i className="fa-regular fa-user text-white/70" /> {t('providerRequest.tourist')}
             </h4>
             <p className="text-white/85 text-sm">{trip.tourist || '—'}</p>
-          </div>
-
-          {/* Request details */}
-          <div className={`${CARD} p-4 ring-2 ring-[#4B698B]/60`}>
+            {trip.phone && trip.notes && (
+              <p className="flex items-center gap-2 text-white/60 text-sm mt-1">
+                <i className="fa-solid fa-phone text-white/55 text-[11px]" />
+                <span>{t('providerRequest.phoneNumber')}:</span>
+                <span className="font-medium">{trip.phone}</span>
+              </p>
+            )}
             <h4 className="flex items-center gap-2 text-white font-bold text-sm mb-2">
               <i className="fa-regular fa-calendar text-white/70" /> {t('providerRequest.title')}
             </h4>

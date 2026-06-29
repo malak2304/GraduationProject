@@ -31,8 +31,8 @@ const formatTime = (t) => {
 const timeAgo = (dateStr) => {
   if (!dateStr) return '';
   const diff = Math.floor((Date.now() - new Date(dateStr)) / 1000);
-  if (diff < 60)    return `${diff}s ago`;
-  if (diff < 3600)  return `${Math.floor(diff / 60)} mins ago`;
+  if (diff < 60) return `${diff}s ago`;
+  if (diff < 3600) return `${Math.floor(diff / 60)} mins ago`;
   if (diff < 86400) return `${Math.floor(diff / 3600)} hr ago`;
   return `${Math.floor(diff / 86400)} days ago`;
 };
@@ -48,50 +48,50 @@ const StarRating = ({ value, max = 5, onSelect, size = 'text-base' }) => (
   </div>
 );
 
-const INNER       = 'bg-linear-to-b from-[#7a4a36]/55 to-[#3c5573]/55 border border-white/15 rounded-2xl';
+const INNER = 'bg-linear-to-b from-[#7a4a36]/55 to-[#3c5573]/55 border border-white/15 rounded-2xl';
 const BTN_GRADIENT = 'bg-linear-to-r from-[#965C3F] to-[#4B698B] hover:from-[#7a4a32] hover:to-[#3a5470] text-white font-semibold transition shadow-md border border-white/15';
 
 export default function PlaceDetails() {
   const { placeId } = useParams();
-  const navigate    = useNavigate();
-  const location    = useLocation();
-  const { i18n }    = useTranslation();
-  const isRTL       = i18n.language === 'ar';
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
 
   // Optional seed passed from the caller (e.g. the map card) so the correct
   // image/name show instantly while the full details load.
   const seed = location.state?.place || null;
 
-  const [place,        setPlace]        = useState(seed);
-  const [isLoading,    setIsLoading]    = useState(true);
+  const [place, setPlace] = useState(seed);
+  const [isLoading, setIsLoading] = useState(true);
   const [currentPhoto, setCurrentPhoto] = useState(0);
   const [showFullDesc, setShowFullDesc] = useState(false);
-  const [isFavorite,   setIsFavorite]   = useState(Boolean(seed?.isFavorite));
-  const [isVisited,    setIsVisited]    = useState(false);
+  const [isFavorite, setIsFavorite] = useState(Boolean(seed?.isFavorite));
+  const [isVisited, setIsVisited] = useState(false);
   const [visitedFlash, setVisitedFlash] = useState(false);
-  const [reviews,      setReviews]      = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [distribution, setDistribution] = useState({ 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 });
   const [reviewRating, setReviewRating] = useState(0);
-  const [reviewText,   setReviewText]   = useState('');
-  const [submitting,   setSubmitting]   = useState(false);
-  const [reviewError,  setReviewError]  = useState('');
+  const [reviewText, setReviewText] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [reviewError, setReviewError] = useState('');
 
   const [activeService, setActiveService] = useState(null);
 
-  const [openMenuId,   setOpenMenuId]   = useState(null);
-  const [editingId,    setEditingId]    = useState(null);
-  const [editStars,    setEditStars]    = useState(0);
-  const [editText,     setEditText]     = useState('');
+  const [openMenuId, setOpenMenuId] = useState(null);
+  const [editingId, setEditingId] = useState(null);
+  const [editStars, setEditStars] = useState(0);
+  const [editText, setEditText] = useState('');
 
   const fetchPlace = useCallback(async (silent = false) => {
     if (!silent) setIsLoading(true);
     const token = localStorage.getItem('token');
     try {
-      const res    = await axios.get(`${API_BASE_URL}/api/v1/places/${placeId}`, { headers: getApiHeaders(i18n.language, token) });
-      const raw    = res.data?.data || res.data;
+      const res = await axios.get(`${API_BASE_URL}/api/v1/places/${placeId}`, { headers: getApiHeaders(i18n.language, token) });
+      const raw = res.data?.data || res.data;
       const mapped = mapPlaceDetails(raw, isRTL);
 
-      mapped.prices     = raw.prices || null;
+      mapped.prices = raw.prices || null;
       mapped.bookingUrl = raw.bookingUrl || mapped.bookingUrl;
 
       setPlace(mapped);
@@ -173,7 +173,7 @@ export default function PlaceDetails() {
     try {
       const headers = getApiHeaders(i18n.language, token);
       if (next) await axios.post(`${API_BASE_URL}/api/v1/users/favorite-places/${placeId}`, null, { headers });
-      else       await axios.delete(`${API_BASE_URL}/api/v1/users/favorite-places/${placeId}`, { headers });
+      else await axios.delete(`${API_BASE_URL}/api/v1/users/favorite-places/${placeId}`, { headers });
     } catch { setIsFavorite(!next); }
   };
 
@@ -215,7 +215,7 @@ export default function PlaceDetails() {
     if (!token) return;
     setOpenMenuId(null);
     const prevReviews = reviews;
-    const prevDist    = distribution;
+    const prevDist = distribution;
     setReviews((prev) => prev.filter((x) => x.id !== r.id));
     setDistribution((d) => ({ ...d, [r.stars]: Math.max(0, (d[r.stars] || 0) - 1) }));
     try {
@@ -239,9 +239,9 @@ export default function PlaceDetails() {
     setSubmitting(true);
     setReviewError('');
 
-    const savedText   = reviewText;
+    const savedText = reviewText;
     const savedRating = reviewRating;
-    const optimistic  = {
+    const optimistic = {
       id: `opt-${Date.now()}`,
       stars: savedRating,
       comment: savedText,
@@ -270,8 +270,8 @@ export default function PlaceDetails() {
   };
 
   const photos = place?.photos?.length ? place.photos : [place?.image].filter(Boolean);
-  const desc   = isRTL ? (place?.descriptionAr || place?.description) : place?.description;
-  const SHORT  = 80;
+  const desc = isRTL ? (place?.descriptionAr || place?.description) : place?.description;
+  const SHORT = 80;
 
   // Fast nav handlers (mousedown = fires on press, no waiting for click)
   const goPrev = (e) => { e?.stopPropagation(); setCurrentPhoto((p) => (p - 1 + photos.length) % photos.length); };
@@ -371,11 +371,10 @@ export default function PlaceDetails() {
               <div className="mt-2 flex items-center gap-2">
                 <button
                   onClick={handleToggleVisited}
-                  className={`group inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold transition border ${
-                    isVisited
+                  className={`group inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold transition border ${isVisited
                       ? 'bg-green-500/20 border-green-400/50 text-green-200 hover:bg-red-500/20 hover:border-red-400/50 hover:text-red-200'
                       : 'bg-white/10 border-white/25 text-white hover:bg-white/20'
-                  }`}
+                    }`}
                   title={isVisited ? (isRTL ? 'إزالة من السجل' : 'Remove from history') : undefined}
                 >
                   {isVisited ? (
@@ -438,7 +437,16 @@ export default function PlaceDetails() {
                     </div>
                     <div className="flex gap-2">
                       <button
-                        onClick={() => navigate(`/map?place=${placeId}`)}
+                        onClick={() => {
+                          const url = new URL(window.location.origin);
+                          url.pathname = '/map';
+                          url.searchParams.set('place', placeId);
+                          if (place?.latitude != null && place?.longitude != null) {
+                            url.searchParams.set('lat', String(place.latitude));
+                            url.searchParams.set('lng', String(place.longitude));
+                          }
+                          navigate(`${url.pathname}${url.search}`);
+                        }}
                         className="w-10 h-8 rounded-md bg-white/25 backdrop-blur-sm flex items-center justify-center hover:bg-white/40 transition"
                         aria-label="show-on-map"
                       >
@@ -463,8 +471,8 @@ export default function PlaceDetails() {
                   <div className="flex flex-col gap-0.5 text-sm">
                     {place.prices.map((p, i) => {
                       const nationality = isRTL ? p.visitorNationalityAr : p.visitorNationalityEn;
-                      const category    = isRTL ? p.visitorCategoryAr    : p.visitorCategoryEn;
-                      const label       = [nationality, category].filter(Boolean).join(' ');
+                      const category = isRTL ? p.visitorCategoryAr : p.visitorCategoryEn;
+                      const label = [nationality, category].filter(Boolean).join(' ');
                       return (
                         <div key={p.id ?? i} className="text-white/90">
                           {label}: <span className="text-blue-200 font-semibold">{p.price} EGP</span>
@@ -493,7 +501,7 @@ export default function PlaceDetails() {
                 <div className="flex-1 flex flex-col gap-1.5">
                   {[5, 4, 3, 2, 1].map((star) => {
                     const count = distribution[star] || 0;
-                    const pct   = totalDist ? (count / totalDist) * 100 : 0;
+                    const pct = totalDist ? (count / totalDist) * 100 : 0;
                     return (
                       <div key={star} className="flex items-center gap-2 text-xs">
                         <span className="text-white/90 w-2 font-medium">{star}</span>
@@ -647,9 +655,9 @@ export default function PlaceDetails() {
               <h2 className="text-[#1a2645] font-bold text-lg mb-3">{isRTL ? 'خدمات إضافية' : 'Additional Services'}</h2>
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  { serviceCode: 'GUIDE',      icon: 'fa-solid fa-person',   title: 'Tour Guide', titleAr: 'مرشد سياحي', desc: 'Get a Specialized guided tour',       descAr: 'احصل على جولة مع مرشد متخصص' },
-                  { serviceCode: 'DRIVER',     icon: 'fa-solid fa-car',      title: 'Car Rental', titleAr: 'تأجير سيارة', desc: 'Rent a car with driver',              descAr: 'استأجر سيارة مع سائق'          },
-                  { serviceCode: 'TRANSLATOR', icon: 'fa-solid fa-language', title: 'Translator', titleAr: 'مترجم',       desc: 'Live translation during your visit', descAr: 'ترجمة فورية خلال زيارتك'       },
+                  { serviceCode: 'GUIDE', icon: 'fa-solid fa-person', title: 'Tour Guide', titleAr: 'مرشد سياحي', desc: 'Get a Specialized guided tour', descAr: 'احصل على جولة مع مرشد متخصص' },
+                  { serviceCode: 'DRIVER', icon: 'fa-solid fa-car', title: 'Car Rental', titleAr: 'تأجير سيارة', desc: 'Rent a car with driver', descAr: 'استأجر سيارة مع سائق' },
+                  { serviceCode: 'TRANSLATOR', icon: 'fa-solid fa-language', title: 'Translator', titleAr: 'مترجم', desc: 'Live translation during your visit', descAr: 'ترجمة فورية خلال زيارتك' },
                 ].map((svc) => (
                   <div key={svc.title} className={`${INNER} p-4 flex flex-col gap-2`}>
                     <div className="flex items-center gap-2">

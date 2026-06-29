@@ -75,11 +75,11 @@ export const normalizeStatus = (apiStatus) => STATUS_MAP[apiStatus] || null;
 
 /** Visual meta per UI status (dot colour + bilingual label). */
 export const STATUS_META = {
-  pending:  { en: 'Pending',  ar: 'قيد الانتظار', dot: 'bg-amber-400', text: 'text-amber-300' },
-  accepted: { en: 'Accepted', ar: 'مقبول',        dot: 'bg-green-400', text: 'text-green-300' },
-  rejected: { en: 'Rejected', ar: 'مرفوض',        dot: 'bg-red-400',   text: 'text-red-300'   },
-  done:     { en: 'Complete', ar: 'مكتمل',         dot: 'bg-sky-400',   text: 'text-sky-300'   },
-  cancelled:{ en: 'Cancelled',ar: 'ملغي',          dot: 'bg-white/40',  text: 'text-white/60'  },
+  pending: { en: 'Pending', ar: 'قيد الانتظار', dot: 'bg-amber-400', text: 'text-amber-300' },
+  accepted: { en: 'Accepted', ar: 'مقبول', dot: 'bg-green-400', text: 'text-green-300' },
+  rejected: { en: 'Rejected', ar: 'مرفوض', dot: 'bg-red-400', text: 'text-red-300' },
+  done: { en: 'Complete', ar: 'مكتمل', dot: 'bg-sky-400', text: 'text-sky-300' },
+  cancelled: { en: 'Cancelled', ar: 'ملغي', dot: 'bg-white/40', text: 'text-white/60' },
 };
 
 /** LocalTime → "h:mm AM/PM". Accepts { hour, minute }, "HH:mm:ss" or [h, m]. */
@@ -124,26 +124,28 @@ export const mapBooking = (item, lang = 'en') => {
   return {
     id: item.bookingId,
     status,
-    placeName:     item.placeNameEn || item.placeNameAr || '',
-    placeNameAr:   item.placeNameAr || item.placeNameEn || '',
-    governorate:   item.governorateEn || item.governorateAr || 'Egypt',
+    placeName: item.placeNameEn || item.placeNameAr || '',
+    placeNameAr: item.placeNameAr || item.placeNameEn || '',
+    governorate: item.governorateEn || item.governorateAr || 'Egypt',
     governorateAr: item.governorateAr || item.governorateEn || 'مصر',
-    image:         buildImageUrl(item.placeImageUrl) || DEFAULT_PLACE_IMAGE,
-    provider:      item.providerFullName || '',
-    serviceName:   item.serviceNameEn || item.serviceNameAr || '',
+    image: buildImageUrl(item.placeImageUrl) || DEFAULT_PLACE_IMAGE,
+    provider: item.providerFullName || '',
+    serviceName: item.serviceNameEn || item.serviceNameAr || '',
     serviceNameAr: item.serviceNameAr || item.serviceNameEn || '',
-    date:     formatBookingDate(item.bookingDate, lang, 'short'),
+    date: formatBookingDate(item.bookingDate, lang, 'short'),
     dateFull: formatBookingDate(item.bookingDate, lang, 'full'),
-    time:     formatBookingTime(item.bookingTime),
+    time: formatBookingTime(item.bookingTime),
     duration: item.durationHours ?? 0,
     durationDays: item.durationDays ?? 0,
     // Drivers are booked per day, every other service per hour.
     isDriver: (item.serviceCode || '').toUpperCase() === 'DRIVER'
       || /driver/i.test(item.serviceNameEn || '')
       || /سائق/.test(item.serviceNameAr || ''),
-    people:   item.numberOfPeople ?? 0,
-    price:    item.totalPrice ?? 0,
+    people: item.numberOfPeople ?? 0,
+    price: item.totalPrice ?? 0,
     // Optional note the provider attaches when accepting/rejecting the booking.
     responseMessage: item.providerResponseMessage || '',
+    // Provider phone shown to the tourist when available.
+    phone: item.providerPhoneNumber || item.provider?.phone || item.phoneNumber || '',
   };
 };

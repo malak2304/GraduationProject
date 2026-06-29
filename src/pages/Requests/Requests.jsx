@@ -27,12 +27,12 @@ const durationLabel = (trip, isRTL) => {
 };
 
 const TABS = [
-  { key: 'all',      en: 'All',      ar: 'الكل'        },
-  { key: 'pending',  en: 'Pending',  ar: 'قيد الانتظار' },
-  { key: 'accepted', en: 'Accepted', ar: 'مقبول'        },
-  { key: 'rejected', en: 'Rejected', ar: 'مرفوض'        },
-  { key: 'done',     en: 'Done',     ar: 'مكتمل'        },
-  { key: 'cancelled',en: 'Cancelled',ar: 'ملغي'         },
+  { key: 'all', en: 'All', ar: 'الكل' },
+  { key: 'pending', en: 'Pending', ar: 'قيد الانتظار' },
+  { key: 'accepted', en: 'Accepted', ar: 'مقبول' },
+  { key: 'rejected', en: 'Rejected', ar: 'مرفوض' },
+  { key: 'done', en: 'Done', ar: 'مكتمل' },
+  { key: 'cancelled', en: 'Cancelled', ar: 'ملغي' },
 ];
 
 export default function Requests() {
@@ -120,11 +120,10 @@ export default function Requests() {
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`flex-1 py-2.5 rounded-xl text-sm font-semibold transition ${
-                activeTab === tab.key
-                  ? 'bg-white text-[#2F5585] shadow'
-                  : 'text-white/80 hover:text-white hover:bg-white/10'
-              }`}
+              className={`flex-1 py-2.5 rounded-xl text-sm font-semibold transition ${activeTab === tab.key
+                ? 'bg-white text-[#2F5585] shadow'
+                : 'text-white/80 hover:text-white hover:bg-white/10'
+                }`}
             >
               {isRTL ? tab.ar : tab.en}
             </button>
@@ -201,10 +200,18 @@ function TripCard({ trip, isRTL, onCancel }) {
           Egypt, {isRTL ? trip.governorateAr : trip.governorate}
         </p>
         {trip.provider && (
-          <p className="flex items-center gap-1.5 text-white/80 text-xs">
-            <i className="fa-regular fa-user text-white/55 text-[11px]" />
-            {trip.provider}
-          </p>
+          <div>
+            <p className="flex items-center gap-1.5 text-white/80 text-xs">
+              <i className="fa-regular fa-user text-white/55 text-[11px]" />
+              {trip.provider}
+            </p>
+            {trip.phone && (
+              <p className="flex items-center gap-1.5 text-white/60 text-xs mt-1">
+                <i className="fa-solid fa-phone text-white/55 text-[11px]" />
+                {trip.phone}
+              </p>
+            )}
+          </div>
         )}
         {serviceName && (
           <p className="flex items-center gap-1.5 text-white/80 text-xs">
